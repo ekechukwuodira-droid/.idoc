@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{A1D7E8B2-0F0D-4D90-9C1D-7B4E2B6D91F0}</ProjectGuid><Keyword>Win32Proj</Keyword><RootNamespace>iDoc</RootNamespace><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration"><ConfigurationType>StaticLibrary</ConfigurationType><UseDebugLibraries>true</UseDebugLibraries><PlatformToolset>v143</PlatformToolset><CharacterSet>Unicode</CharacterSet></PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration"><ConfigurationType>StaticLibrary</ConfigurationType><UseDebugLibraries>false</UseDebugLibraries><WholeProgramOptimization>true</WholeProgramOptimization><PlatformToolset>v143</PlatformToolset><CharacterSet>Unicode</CharacterSet></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup><ZstdRoot Condition="'$(ZstdRoot)'==''">$(ZSTD_ROOT)</ZstdRoot><OutDir>$(SolutionDir)artifacts\native\$(Configuration)\</OutDir><IntDir>$(SolutionDir)artifacts\obj\$(ProjectName)\$(Configuration)\</IntDir></PropertyGroup>
+  <ItemDefinitionGroup><ClCompile><LanguageStandard>stdcpp17</LanguageStandard><WarningLevel>Level4</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><ConformanceMode>true</ConformanceMode><SDLCheck>true</SDLCheck><AdditionalIncludeDirectories>$(ProjectDir)include;$(ProjectDir)iDoc.CApi\include;$(ProjectDir)iDoc.DocumentModel\include;$(ProjectDir)iDoc.Editing\include;$(ProjectDir)iDoc.Autocorrect\include;$(ProjectDir)iDoc.Resolution\include;$(ProjectDir)iDoc.Typography\include;$(ProjectDir)iDoc.Layout\include;$(ProjectDir)iDoc.Serialization\include;$(ProjectDir)iDoc.Storage\include;$(ProjectDir)iDoc.Rendering\include;$(ProjectDir)iDoc.Publishing\include;$(ZstdRoot)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile><Link><AdditionalDependencies>zstd.lib;%(AdditionalDependencies)</AdditionalDependencies><AdditionalLibraryDirectories>$(ZstdRoot)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories></Link></ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="iDoc.DocumentModel\**\*.cpp;iDoc.Editing\**\*.cpp;iDoc.Autocorrect\**\*.cpp;iDoc.Resolution\**\*.cpp;iDoc.Typography\**\*.cpp;iDoc.Layout\**\*.cpp;iDoc.Serialization\**\*.cpp;iDoc.Storage\**\*.cpp;iDoc.Rendering\**\*.cpp;iDoc.Publishing\**\*.cpp" Exclude="**\tests\**\*.cpp" />
+    <ClInclude Include="include\**\*.hpp;iDoc.CApi\include\**\*.h;iDoc.DocumentModel\**\*.hpp;iDoc.Editing\**\*.hpp;iDoc.Autocorrect\**\*.hpp;iDoc.Resolution\**\*.hpp;iDoc.Typography\**\*.hpp;iDoc.Layout\**\*.hpp;iDoc.Serialization\**\*.hpp;iDoc.Storage\**\*.hpp;iDoc.Rendering\**\*.hpp;iDoc.Publishing\**\*.hpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

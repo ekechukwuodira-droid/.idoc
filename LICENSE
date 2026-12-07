@@ -1,0 +1,377 @@
+# Luminiz Open Enhancement Licence (LOEL)
+
+Version 1.0
+
+Copyright (c) 2026 Luminiz Technologies Limited
+
+---
+
+## Preamble (non-binding)
+
+This Licence lets anyone use the Software freely, including in commercial and closed-source products. In return, it
+requires that anyone who distributes changes to the Software itself, or runs a changed version as a service for
+others, publishes those changes, so that improvements to the Software remain available to everyone. It does not reach
+the source code of programs that only use the Software. Unlike some other licences, it does not require that users be
+able to relink or replace the Software inside a product.
+
+This preamble and the summary at the end explain the intent of the Licence but do not form part of its terms.
+
+---
+
+## 1. Definitions
+
+In this Licence:
+
+1.1 **"Licensor"** means the person or entity named in the copyright notice above, and its successors and assigns.
+
+1.2 **"Software"** means the work that the Licensor makes available under this Licence, in Source Code or Object Code
+form, together with its documentation, build files, data files and other materials distributed by the Licensor with
+it. The Software consists of the **"Covered Files"**: every file that the Licensor distributes as part of the Software
+or that carries a notice stating that it is subject to this Licence.
+
+1.3 **"Contributor"** means the Licensor and every person or entity that creates, or contributes to the creation of, a
+Modification.
+
+1.4 **"Contribution"** means the Modifications made by a particular Contributor.
+
+1.5 **"Modification"** means any of the following:
+
+   (a) any addition to, deletion from, or change to the contents of a Covered File;
+
+   (b) any new file, module or other material that is added to the Software so that it is built, compiled, packaged
+   or distributed as part of the Software rather than as a separate work that uses it. This includes material placed in
+   the Software's source tree, build configuration, libraries, namespaces or binaries;
+
+   (c) any part of the Software, or of a Modification, that is copied, translated, adapted or incorporated into another
+   work, other than through an Interface as permitted by Section 1.8;
+
+   (d) any patch, overlay, script, preprocessor step, build-time or run-time transformation, or binary change that
+   alters the Software's code or behaviour from within. This does not include using the Software's Interfaces as
+   designed.
+
+1.6 **"Covered Code"** means the Software and all Modifications to it, in Source Code or Object Code form.
+
+1.7 **"Modified Version"** means the Software as changed by one or more Modifications, or any work containing a
+Modification.
+
+1.8 **"Interface"** means any means by which the unmodified Software can be used by another work, including its
+application programming interfaces, header files, function and class declarations, inline functions, templates,
+macros, data structures, plug-in and extension mechanisms, file formats, protocols and command lines. This applies
+whether or not the means is documented.
+
+1.9 **"Independent Work"** means any work that uses the Software only through its Interfaces and does not itself
+contain a Modification. This includes a work that links to the Software statically or dynamically, includes its header
+files, instantiates its templates, calls it, embeds an unmodified copy of it, extends it through a plug-in or extension
+mechanism the Software provides, or communicates with it.
+
+1.10 **"Source Code"** means the preferred form of a work for making modifications to it. For a Modified Version, this
+includes the build scripts and configuration needed to build Object Code from it, but not general-purpose tools such as
+compilers that are generally available.
+
+1.11 **"Object Code"** means any form of a work other than Source Code, including compiled, assembled, minified,
+bundled or packaged forms.
+
+1.12 **"Distribute"** means to transfer, make available, or convey a copy of a work to any third party by any means,
+including sale, download, publication, delivery on physical media, or inclusion in another product. It does not include:
+
+   (a) use of a work within a single legal entity, together with the entities it controls, is controlled by, or is
+   under common control with (**"Affiliates"**); or
+
+   (b) providing a work to contractors or employees who use it solely on behalf of that entity and its Affiliates and
+   under terms that prohibit them from distributing it further.
+
+1.13 **"Remote Use"** means making a work available for third parties to use or interact with over a computer network
+without transferring a copy of it, including as a website, web or mobile application back end, hosted service,
+software-as-a-service, application programming interface, or other online service. Use only by the persons described
+in Section 1.12(a) and (b) is not Remote Use.
+
+1.14 **"You"** means the individual or legal entity exercising rights under this Licence. For a legal entity, "You"
+includes its Affiliates.
+
+1.15 **"Patent Claims"** means any patent claim, in any jurisdiction, owned or controlled by a Contributor now or later,
+that would be infringed by making, using, selling, offering for sale, importing or otherwise transferring that
+Contributor's Contributions, alone or combined with the Software.
+
+1.16 In this Licence, "including" means "including without limitation", headings do not affect interpretation, and the
+singular includes the plural.
+
+## 2. Grant of Rights
+
+2.1 **Copyright licence.** Subject to the terms of this Licence, each Contributor grants You a worldwide, royalty-free,
+non-exclusive licence to use, reproduce, modify, prepare derivative works of, publicly display, publicly perform and
+Distribute its Contributions and the Covered Code, in Source Code or Object Code form, for any purpose. Commercial
+purposes and use in proprietary products are expressly included.
+
+2.2 **Patent licence.** Subject to the terms of this Licence, each Contributor grants You a worldwide, royalty-free,
+non-exclusive licence under its Patent Claims to make, have made, use, sell, offer for sale, import and otherwise
+transfer its Contributions and the Covered Code. This licence does not cover:
+
+   (a) claims infringed by Your own changes; or
+
+   (b) claims infringed only by combining the Covered Code with other software or hardware, unless the combination is
+   one the Contributor itself made or distributed.
+
+2.3 **Licence from the Licensor to every recipient.** Each time You Distribute Covered Code, the recipient
+automatically receives a licence to it from each Contributor under the terms of this Licence. You may not impose any
+further restriction on the recipient's exercise of the rights granted by this Licence over the Covered Code.
+
+2.4 **No other rights.** No rights are granted by implication, estoppel or otherwise, except as expressly stated in
+this Licence. This Licence grants no right to use the trade names, trademarks, service marks or logos of the Licensor
+or any Contributor. The only exception is reasonable and customary use in describing the origin of the Software and
+reproducing the notices required by Section 4.
+
+## 3. Independent Works
+
+3.1 **No obligation on Independent Works.** An Independent Work is not a Modified Version and is not subject to this
+Licence. You may use, license, sell and Distribute an Independent Work under any terms You choose, and You are not
+required to disclose, publish or license its Source Code.
+
+3.2 **Combining with the Software.** You may Distribute an Independent Work together with the Software or a Modified
+Version, in one product or package, and in Source Code or Object Code form. When You do:
+
+   (a) the Covered Code in that product remains subject to this Licence;
+
+   (b) Sections 4 and 6 apply to the Covered Code only; and
+
+   (c) You may Distribute the product as a whole under terms of Your choice, provided that those terms do not restrict
+   or alter the recipients' rights in the Covered Code under this Licence.
+
+3.3 **No relinking or reverse engineering obligation.** You are not required to:
+
+   (a) allow recipients to modify, relink or replace the Software within an Independent Work or a product containing
+   it;
+
+   (b) provide object files, installation information or keys for that purpose; or
+
+   (c) permit reverse engineering of an Independent Work.
+
+3.4 **Scope.** Whether a work is an Independent Work is decided by Section 1. A work that contains a Modification, as
+defined in Section 1.5, is not an Independent Work for that part, whatever its packaging, file layout or form of
+linking.
+
+## 4. Notices
+
+4.1 **Source Code.** When You Distribute Covered Code in Source Code form, You must keep intact all copyright, patent,
+trademark, attribution and licence notices in the Covered Files, and include a copy of this Licence.
+
+4.2 **Object Code.** When You Distribute Covered Code in Object Code form, alone or within another product, You must
+include, in the documentation, an "about" or legal notices screen, or a notices file distributed with it:
+
+   (a) the copyright notices of the Covered Code;
+
+   (b) a copy of, or a durable link to, this Licence; and
+
+   (c) a statement that the Covered Code is available in Source Code form under this Licence, and where.
+
+   These notices must be reasonably visible to a recipient who looks for them.
+
+4.3 **Marking changes.** A Modified Version must carry prominent notices in the changed Covered Files stating that the
+files were changed and the date of the change. A Modified Version must not be presented as the original Software, or
+as endorsed by the Licensor, unless the Licensor agrees in writing.
+
+## 5. Modifications
+
+5.1 **Freedom to modify.** You may create Modified Versions for any purpose.
+
+5.2 **Private use.** You may use a Modified Version without Distributing it or providing it for Remote Use, and without
+any obligation to disclose or publish its Source Code.
+
+## 6. Distribution of Modified Versions
+
+6.1 **Obligation to publish.** If You Distribute a Modified Version, in any form, You must:
+
+   (a) make the complete Source Code of the Modified Version publicly available. This means freely downloadable by
+   anyone, without charge, and without registration or other conditions beyond those reasonably needed to operate the
+   download location;
+
+   (b) do so no later than the date on which You first Distribute that Modified Version, and keep it available for
+   at least three (3) years after the last date on which You Distribute it, or for as long as You Distribute it,
+   whichever is longer;
+
+   (c) license that Source Code under this Licence, and Distribute the Modified Version itself, in Source Code and
+   Object Code form, only under this Licence; and
+
+   (d) inform recipients where that Source Code can be obtained, through the notices required by Section 4.2(c).
+
+6.2 **What must be published.** The obligation in Section 6.1 covers the Covered Code in the Modified Version,
+including every Modification it contains. It does not cover any Independent Work Distributed with, or using, the
+Modified Version.
+
+6.3 **No circumvention.** You may not avoid Section 6.1 by:
+
+   (a) moving changes to the Software into separate files, libraries, plug-ins, patches or build steps that alter the
+   Software from within. Such material is a Modification under Section 1.5; or
+
+   (b) Distributing a Modified Version through an intermediary, Affiliate or arrangement whose purpose is to avoid that
+   obligation.
+
+6.4 **Unmodified copies.** Distributing an unmodified copy of the Software, or providing it for Remote Use, does not
+create any obligation to publish Source Code. You must still comply with Section 4 when You Distribute it.
+
+6.5 **Remote Use of Modified Versions.** If You provide a Modified Version for Remote Use, alone or as part of a larger
+service or Independent Work, You must meet the obligations of Section 6.1(a) to 6.1(c) for that Modified Version as if
+You had Distributed it, starting no later than the date on which the Remote Use begins. You must also tell its users
+where the Source Code can be obtained, by a notice that is reasonably visible to them, such as a link in the
+service's "about", legal notices or help page, or in the documentation of an application programming interface. This
+obligation:
+
+   (a) covers only the Covered Code in the Modified Version, and never the Source Code of the larger service or any
+   Independent Work; and
+
+   (b) does not apply to a Modified Version that is used only by You, as described in Section 1.12(a) and (b).
+
+## 7. Contributions to the Licensor
+
+7.1 This Section applies when You submit a Contribution to the Licensor for inclusion in the Software, for example by
+a pull request, patch, issue attachment or e-mail. It does not apply if You clearly mark the Contribution "Not a
+Contribution" at the time of submission.
+
+7.2 For such a submission, You grant the Licensor, in addition to the rights under Section 2, a perpetual, worldwide,
+royalty-free, irrevocable, non-exclusive licence, with the right to sublicense through multiple tiers, to use,
+reproduce, modify, Distribute and otherwise exploit the Contribution under this Licence or under any other terms,
+including proprietary and commercial licence terms. You also grant the Licensor the patent licence described in
+Section 2.2 for the Contribution.
+
+7.3 You represent that You have the right to grant the licences in this Section. If the Contribution includes
+material created by others, or is subject to an employer's rights, You represent that You have obtained the
+permission needed and have identified that material.
+
+7.4 The Licensor is not obliged to accept or use any Contribution.
+
+## 8. Termination
+
+8.1 **Automatic termination.** Your rights under this Licence end automatically if You fail to comply with any of its
+terms.
+
+8.2 **Reinstatement.** Your rights are reinstated:
+
+   (a) provisionally, from the date You come into full compliance, unless and until a Contributor explicitly and
+   finally terminates them; and
+
+   (b) permanently, if You come into full compliance within thirty (30) days after first receiving notice of the
+   non-compliance from a Contributor, and this is the first time You have received notice of non-compliance with
+   this Licence from that Contributor.
+
+8.3 **Patent actions.** If You start a patent infringement action against any person alleging that the Software or
+any Contribution infringes a patent, the licences granted to You under Section 2.2 end on the date the action is
+filed. This includes cross-claims and counterclaims. It does not include a defensive action against someone who sued
+You first.
+
+8.4 **Recipients.** Termination of Your rights does not end the licences of people who received Covered Code from You
+before termination, provided they remain in compliance.
+
+8.5 **Survival.** Sections 1, 3, 7, 9, 10 and 11 survive termination.
+
+## 9. Disclaimer of Warranty
+
+THE COVERED CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS, IMPLIED OR STATUTORY, INCLUDING ANY
+WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE OR NON-INFRINGEMENT. THE ENTIRE RISK AS TO THE
+QUALITY AND PERFORMANCE OF THE COVERED CODE IS WITH YOU. THIS DISCLAIMER IS AN ESSENTIAL PART OF THIS LICENCE; NO USE OF
+THE COVERED CODE IS AUTHORISED EXCEPT UNDER IT.
+
+## 10. Limitation of Liability
+
+TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE LICENSOR OR ANY CONTRIBUTOR BE LIABLE TO YOU
+FOR ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, CONSEQUENTIAL OR EXEMPLARY DAMAGES OF ANY KIND, including loss of
+profits, data, goodwill, business interruption, or computer failure. This applies whether the claim arises in
+contract, tort (including negligence) or otherwise, and whether or not they were advised of the possibility of such
+damages, and it covers anything arising out of or in connection with this Licence or the Covered Code. This
+limitation does not apply to liability that cannot be limited or excluded under applicable law, such as liability for
+death or personal injury caused by negligence, or for fraud.
+
+## 11. General
+
+11.1 **Governing law and courts.** This Licence is governed by the laws of the Federal Republic of Nigeria, without
+regard to its conflict-of-law rules. A dispute arising from this Licence may be brought before the courts of Nigeria,
+or before the courts of the place where the defendant has its principal place of business or residence. Nothing in
+this Section takes away a mandatory right that a party has under the law of the place where it lives or does
+business, or affects the law that governs copyright or patent infringement in a particular country.
+
+11.2 **Severability.** If any provision of this Licence is held unenforceable, it shall be reformed only to the extent
+necessary to make it enforceable, and the remaining provisions remain in full force.
+
+11.3 **No waiver.** A failure or delay by the Licensor or a Contributor in enforcing any provision is not a waiver of
+it.
+
+11.4 **Entire licence.** This Licence is the complete agreement between You and the Contributors about the Covered
+Code. It does not limit any right You have under applicable law, such as exceptions and limitations to copyright.
+
+11.5 **Versions.** Luminiz Technologies Limited is the steward of this Licence and may publish revised or new
+versions of it, each with a distinguishing version number. You may use Covered Code under the version under which You
+received it. If the Covered Code's notice says "version 1.0 or any later version" (or "LOEL-1.0-or-later"), You may
+instead use it under any later version published by the steward. No one other than the steward may modify or publish
+versions of this Licence; anyone may use the text of this Licence, unmodified, for their own software.
+
+11.6 **Language.** This Licence is written in English. If it is translated, the English text prevails.
+
+---
+
+## How to apply this Licence (non-binding)
+
+Put a copy of this Licence, with the copyright line at the top filled in, in a file named `LICENSE` at the top of the
+Software. Put this notice at the top of each source file:
+
+```
+SPDX-License-Identifier: LicenseRef-LOEL-1.0-or-later
+Copyright (c) [YEAR] [LICENSOR]
+```
+
+and say in the Software's README that it is licensed under the Luminiz Open Enhancement Licence, version 1.0 or any
+later version.
+
+## Questions and answers (non-binding)
+
+These examples show how the Licensor reads the Licence. They are given in good faith to help You; the terms above
+decide.
+
+**I use the library in my paid, closed-source application. Do I have to publish my application's code?**
+No. Your application is an Independent Work (Section 3). Keep the notices (Section 4) and say where the library's
+source is.
+
+**I link it statically, or my code uses its headers and templates. Does that change anything?**
+No. Static linking, headers, inline functions and templates are all use through Interfaces (Sections 1.8 and 1.9).
+
+**I fixed a bug in the library and ship my application with the fixed library. What must I do?**
+Publish the fixed library's source code (the whole library, with your fix) under this Licence, free to download, and
+say where it is in your notices (Section 6). Your application's own code stays closed. Simpler still: send the fix to
+the Licensor, and once it is released You ship an unmodified copy.
+
+**I added a new feature to the library in a new file. Can I keep that file closed?**
+Not if the file is built into the library, packaged with it as part of it, or changes it from inside: that is a
+Modification (Section 1.5(b) and (d)). If the feature lives in Your own code and uses the library through its public
+functions or its plug-in points, it is an Independent Work and stays Yours.
+
+**I copied a few functions from the library into my program.**
+That copied code is a Modification (Section 1.5(c)): if You distribute the program or run it as a service, publish
+that code under this Licence. The rest of Your program stays Yours.
+
+**I changed the library and use it only inside my company.**
+Nothing to publish (Sections 1.12 and 5.2). That stays true for contractors working for You.
+
+**I run a website or online service on a changed version of the library.**
+Publish the changed library's source code and link to it from the service (Section 6.5). Your service's own code stays
+closed. Running an unchanged copy needs nothing.
+
+**I received the library under LOEL 1.0 and the notice says "or later". A version 1.1 comes out.**
+You may keep using 1.0, or choose 1.1 (Section 11.5).
+
+**Can I put code under this Licence into a GPL project?**
+No: the GPL needs the whole program under the GPL, and this Licence lets the surrounding program stay closed, so the
+two cannot be combined in one program. Code under permissive licences (MIT, BSD, Boost, Apache-2.0) can be used
+together with it.
+
+## Plain-English summary (non-binding)
+
+- You can use the Software for anything, including in commercial and closed-source products.
+- You can keep your own application's source code closed. That holds whether you link the Software statically or
+  dynamically, include its headers, use its templates, or extend it through its plug-in points.
+- You do not have to let users relink or replace the Software in your product.
+- You can change the Software and use your changed version privately, inside your organisation, without publishing
+  anything.
+- If you distribute a changed version, or run one as an online service for others, publish its full source code under
+  this Licence, free and publicly, for at least three years. Changed files, files added into the Software, copied code
+  and patches all count as changes.
+- Keep the copyright and licence notices, and mark what you changed.
+- Code you send back to the Licensor may also be used by the Licensor under other licences, including commercial ones.
+- Contributors grant a patent licence. Suing over patents in the Software ends yours.
+- If you break the terms, your rights end. Fix it within 30 days of notice the first time and they come back.

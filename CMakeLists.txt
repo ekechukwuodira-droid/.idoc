@@ -1,143 +1,173 @@
 cmake_minimum_required(VERSION 3.20)
-project(idoc_engine LANGUAGES CXX)
-
+project(iDoc VERSION 1.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# doctest v2.4.11's own CMakeLists.txt declares cmake_minimum_required
-# below 3.5. Modern CMake (4.0+, bundled on GitHub's macOS/Windows runner
-# images) removed compatibility with that outright and refuses to
-# configure at all -- this is CMake's own suggested workaround, applied
-# globally here (not just in CI) so anyone building locally on a recent
-# CMake hits the same fix rather than a cryptic third-party error.
-set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "" FORCE)
-
-if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
-    set(CMAKE_BUILD_TYPE RelWithDebInfo CACHE STRING "Build type" FORCE)
+option(IDOC_SANITIZE "Build iDoc with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+option(IDOC_BUILD_FUZZERS "Build libFuzzer harnesses (requires clang); implies IDOC_SANITIZE" OFF)
+if(IDOC_BUILD_FUZZERS)
+  set(IDOC_SANITIZE ON)
+endif()
+if(IDOC_SANITIZE)
+  if(MSVC)
+    message(FATAL_ERROR "IDOC_SANITIZE uses GCC/Clang sanitizer flags and is not supported with MSVC")
+  endif()
+  add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined)
+  add_link_options(-fsanitize=address,undefined)
 endif()
 
-# When idoc-engine is pulled in as a dependency of another project (e.g.
-# via FetchContent/add_subdirectory from a downstream app that just wants
-# the Qt-free idoc_core library), that project has no use for our own CLI
-# harness or doctest suite -- and pulling doctest into a downstream build
-# just to skip it is wasted configure time. Default both ON when this is
-# the top-level project (building idoc-engine standalone, as CI does) and
-# OFF when embedded, but always overridable by the parent via cache vars
-# set before add_subdirectory/FetchContent_MakeAvailable.
+if(NOT ZSTD_INCLUDE_DIR)
+  find_path(ZSTD_INCLUDE_DIR NAMES zstd.h REQUIRED)
+endif()
+if(NOT ZSTD_LIBRARY)
+  find_library(ZSTD_LIBRARY NAMES zstd REQUIRED)
+endif()
+
+# Helper to define each modular iDoc static library cleanly
+function(idoc_add_module target_name alias_name dir_name)
+  file(GLOB_RECURSE _srcs CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${dir_name}/src/*.cpp")
+  list(FILTER _srcs EXCLUDE REGEX "/tests/")
+  add_library(${target_name} STATIC ${_srcs})
+  add_library(iDoc::${alias_name} ALIAS ${target_name})
+  target_include_directories(${target_name} PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/${dir_name}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+  target_compile_features(${target_name} PUBLIC cxx_std_17)
+  if(MSVC)
+    target_compile_definitions(${target_name} PRIVATE _CRT_SECURE_NO_WARNINGS)
+  endif()
+endfunction()
+
+# ===========================================================================
+# Modular iDoc Sub-Libraries (independently buildable & testable)
+# ===========================================================================
+idoc_add_module(iDoc_DocumentModel DocumentModel iDoc.DocumentModel)
+
+idoc_add_module(iDoc_Autocorrect Autocorrect iDoc.Autocorrect)
+
+idoc_add_module(iDoc_Storage Storage iDoc.Storage)
+target_include_directories(iDoc_Storage PUBLIC $<BUILD_INTERFACE:${ZSTD_INCLUDE_DIR}>)
+target_link_libraries(iDoc_Storage PUBLIC ${ZSTD_LIBRARY})
+
+idoc_add_module(iDoc_Resolution Resolution iDoc.Resolution)
+target_link_libraries(iDoc_Resolution PUBLIC iDoc::DocumentModel)
+
+idoc_add_module(iDoc_Typography Typography iDoc.Typography)
+target_include_directories(iDoc_Typography PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/iDoc.Layout/include>
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/iDoc.Typography/src/layout>)
+target_link_libraries(iDoc_Typography PUBLIC iDoc::DocumentModel iDoc::Resolution)
+
+idoc_add_module(iDoc_Layout Layout iDoc.Layout)
+target_link_libraries(iDoc_Layout PUBLIC iDoc::DocumentModel iDoc::Resolution iDoc::Typography)
+
+idoc_add_module(iDoc_Editing Editing iDoc.Editing)
+target_link_libraries(iDoc_Editing PUBLIC iDoc::DocumentModel iDoc::Resolution iDoc::Layout)
+
+idoc_add_module(iDoc_Serialization Serialization iDoc.Serialization)
+target_link_libraries(iDoc_Serialization PUBLIC iDoc::DocumentModel iDoc::Storage)
+
+idoc_add_module(iDoc_Rendering Rendering iDoc.Rendering)
+target_link_libraries(iDoc_Rendering PUBLIC iDoc::DocumentModel iDoc::Layout)
+
+idoc_add_module(iDoc_Publishing Publishing iDoc.Publishing)
+target_link_libraries(iDoc_Publishing PUBLIC iDoc::DocumentModel iDoc::Rendering)
+
+# ===========================================================================
+# Umbrella iDoc Target (links all 10 modules)
+# ===========================================================================
+add_library(iDoc INTERFACE)
+add_library(iDoc::iDoc ALIAS iDoc)
+target_include_directories(iDoc INTERFACE
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/iDoc.CApi/include>
+  $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+target_link_libraries(iDoc INTERFACE
+  iDoc::DocumentModel
+  iDoc::Editing
+  iDoc::Autocorrect
+  iDoc::Resolution
+  iDoc::Typography
+  iDoc::Layout
+  iDoc::Serialization
+  iDoc::Storage
+  iDoc::Rendering
+  iDoc::Publishing
+  ${ZSTD_LIBRARY})
+
+# ===========================================================================
+# Windows Native C ABI Bridge (iDoc.CApi)
+# ===========================================================================
+if(WIN32)
+  add_library(iDocNativeBridge SHARED iDoc.CApi/idoc_capi.cpp)
+  target_compile_definitions(iDocNativeBridge PRIVATE _CRT_SECURE_NO_WARNINGS IDOC_CAPI_EXPORTS)
+  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../../PRIVATE/engines/iMedia/include/imedia/codecs.h")
+    target_include_directories(iDocNativeBridge PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../PRIVATE/engines/iMedia/include")
+    target_sources(iDocNativeBridge PRIVATE
+      ../../PRIVATE/engines/iMedia/src/codecs.cpp
+      ../../PRIVATE/engines/iMedia/src/encoders.cpp
+      ../../PRIVATE/engines/iMedia/src/orientation.cpp
+      ../../PRIVATE/engines/iMedia/src/fileio.cpp
+      ../../PRIVATE/engines/iMedia/src/extcodecs.cpp
+    )
+  endif()
+  target_link_libraries(iDocNativeBridge PRIVATE iDoc::iDoc ole32 dwrite ${ZSTD_LIBRARY})
+  set_target_properties(iDocNativeBridge PROPERTIES OUTPUT_NAME "iDoc.NativeBridge")
+endif()
+
+include(CTest)
+if(BUILD_TESTING AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/CMakeLists.txt")
+  enable_testing()
+  add_subdirectory(tests)
+  add_test(NAME iDocRegression COMMAND iDocTests)
+endif()
+if(IDOC_BUILD_FUZZERS AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/fuzz/CMakeLists.txt")
+  if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    message(FATAL_ERROR "IDOC_BUILD_FUZZERS requires a Clang compiler")
+  endif()
+  add_subdirectory(fuzz)
+endif()
+
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/ProfessionalSmoke.cpp")
+  add_executable(iDocProfessionalSmoke tests/ProfessionalSmoke.cpp)
+  target_link_libraries(iDocProfessionalSmoke PRIVATE iDoc::iDoc)
+endif()
+
+# Consumer installation
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-    set(IDOC_STANDALONE_DEFAULT ON)
-else()
-    set(IDOC_STANDALONE_DEFAULT OFF)
+  include(GNUInstallDirs)
+  install(TARGETS
+    iDoc
+    iDoc_DocumentModel
+    iDoc_Editing
+    iDoc_Autocorrect
+    iDoc_Resolution
+    iDoc_Typography
+    iDoc_Layout
+    iDoc_Serialization
+    iDoc_Storage
+    iDoc_Rendering
+    iDoc_Publishing
+    EXPORT iDocTargets
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+  install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(DIRECTORY iDoc.CApi/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(DIRECTORY iDoc.DocumentModel/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(DIRECTORY iDoc.Editing/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(DIRECTORY iDoc.Autocorrect/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(DIRECTORY iDoc.Resolution/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(DIRECTORY iDoc.Typography/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(DIRECTORY iDoc.Layout/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(DIRECTORY iDoc.Serialization/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(DIRECTORY iDoc.Storage/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(DIRECTORY iDoc.Rendering/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(DIRECTORY iDoc.Publishing/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(EXPORT iDocTargets
+    FILE iDocTargets.cmake
+    NAMESPACE iDoc::
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/iDoc)
+  install(FILES docs/ARCHITECTURE.md docs/CONSUMING_IDOC.md DESTINATION share/doc/iDoc)
 endif()
-option(IDOC_BUILD_CLI "Build the idoc_cli test harness executable" ${IDOC_STANDALONE_DEFAULT})
-option(IDOC_BUILD_TESTS "Build the idoc_tests doctest suite" ${IDOC_STANDALONE_DEFAULT})
-
-include(FetchContent)
-
-# --- zstd (compression, §1.5) -------------------------------------------
-set(ZSTD_BUILD_SHARED OFF CACHE BOOL "" FORCE)
-set(ZSTD_BUILD_STATIC ON CACHE BOOL "" FORCE)
-set(ZSTD_BUILD_PROGRAMS OFF CACHE BOOL "" FORCE)
-set(ZSTD_BUILD_TESTS OFF CACHE BOOL "" FORCE)
-set(ZSTD_BUILD_CONTRIB OFF CACHE BOOL "" FORCE)
-set(ZSTD_LEGACY_SUPPORT OFF CACHE BOOL "" FORCE)
-FetchContent_Declare(
-    zstd
-    GIT_REPOSITORY https://github.com/facebook/zstd.git
-    GIT_TAG v1.5.6
-    SOURCE_SUBDIR build/cmake
-)
-FetchContent_MakeAvailable(zstd)
-
-# --- nlohmann_json (Manifest, §1.3) -------------------------------------
-FetchContent_Declare(
-    json
-    GIT_REPOSITORY https://github.com/nlohmann/json.git
-    GIT_TAG v3.11.3
-)
-FetchContent_MakeAvailable(json)
-
-# --- doctest (tests) -----------------------------------------------------
-if(IDOC_BUILD_TESTS)
-FetchContent_Declare(
-    doctest
-    GIT_REPOSITORY https://github.com/doctest/doctest.git
-    GIT_TAG v2.4.11
-)
-FetchContent_MakeAvailable(doctest)
-endif()
-
-# --- idoc_core: container + model + serde, Qt-free ----------------------
-add_library(idoc_core STATIC
-    src/container/file_header.cpp
-    src/container/crc64.cpp
-    src/container/tlv.cpp
-    src/container/compression.cpp
-    src/container/manifest.cpp
-    src/container/block_directory.cpp
-    src/container/container_writer.cpp
-    src/container/container_reader.cpp
-    src/serde/metadata_serde.cpp
-    src/serde/common_serde.cpp
-    src/serde/theme_serde.cpp
-    src/serde/styles_serde.cpp
-    src/serde/sections_serde.cpp
-    src/serde/paragraph_serde.cpp
-    src/serde/numbering_serde.cpp
-    src/serde/fields_serde.cpp
-    src/serde/tables_serde.cpp
-    src/serde/annotations_serde.cpp
-    src/serde/resources_serde.cpp
-    src/serde/preserved_unknown_serde.cpp
-    src/serde/layout_cache_serde.cpp
-    src/resolve/style_resolver.cpp
-)
-target_include_directories(idoc_core PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/include
-)
-target_link_libraries(idoc_core PUBLIC
-    libzstd_static
-    nlohmann_json::nlohmann_json
-)
-
-# --- idoc_cli: the no-UI test harness ------------------------------------
-if(IDOC_BUILD_CLI)
-add_executable(idoc_cli cli/main.cpp)
-target_link_libraries(idoc_cli PRIVATE idoc_core)
-endif()
-
-# --- idoc_tests: doctest suite --------------------------------------------
-if(IDOC_BUILD_TESTS)
-enable_testing()
-add_executable(idoc_tests
-    tests/test_main.cpp
-    tests/test_crc64.cpp
-    tests/test_tlv.cpp
-    tests/test_file_header.cpp
-    tests/test_manifest.cpp
-    tests/test_metadata_serde.cpp
-    tests/test_container_roundtrip.cpp
-    tests/test_theme_serde.cpp
-    tests/test_styles_serde.cpp
-    tests/test_sections_serde.cpp
-    tests/test_paragraph_serde.cpp
-    tests/test_numbering_serde.cpp
-    tests/test_fields_serde.cpp
-    tests/test_tables_serde.cpp
-    tests/test_annotations_serde.cpp
-    tests/test_resources_serde.cpp
-    tests/test_preserved_unknown_serde.cpp
-    tests/test_layout_cache_serde.cpp
-    tests/test_content_ref_serde.cpp
-    tests/test_style_resolver.cpp
-)
-target_link_libraries(idoc_tests PRIVATE idoc_core doctest::doctest)
-
-include(${doctest_SOURCE_DIR}/scripts/cmake/doctest.cmake OPTIONAL RESULT_VARIABLE DOCTEST_CMAKE_FOUND)
-if(DOCTEST_CMAKE_FOUND)
-    doctest_discover_tests(idoc_tests)
-else()
-    add_test(NAME idoc_tests COMMAND idoc_tests)
-endif()
-endif() # IDOC_BUILD_TESTS
